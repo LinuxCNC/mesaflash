@@ -500,7 +500,7 @@ void sserial_module_init(llio_t *llio) {
                 if (sslbp_read_data(ssmod, port) != 0)
                     continue;
 
-                llio->read(llio, HM2_MOD_OFFS_SSERIAL_INTERFACE2 + port*0x40 + channel*4, &(status), sizeof(u32));
+                llio->read(llio, ssmod->base_address + HM2_MOD_OFFS_SSERIAL_INTERFACE2 + port*0x40 + channel*4, &(status), sizeof(u32));
 
                 addr = status & 0xFFFF;
                 while (1) {
